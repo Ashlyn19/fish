@@ -13,10 +13,6 @@
   <title>張記私房菜｜線上點餐</title>
 
   <style>
-    /* ==============================
-       全域設定
-    ============================== */
-
     * {
       box-sizing: border-box;
     }
@@ -29,7 +25,9 @@
       --background: #f2f0eb;
       --white: #ffffff;
       --danger: #b42318;
-      --danger-background: #fff1f1;
+      --danger-light: #fff1f1;
+      --green: #16784c;
+      --green-light: #edf9f2;
       --radius: 18px;
       --shadow: 0 12px 35px rgba(0, 0, 0, 0.08);
     }
@@ -42,7 +40,6 @@
       margin: 0;
       min-height: 100vh;
       color: var(--black);
-
       background:
         radial-gradient(
           circle at top right,
@@ -63,17 +60,14 @@
 
     button,
     input,
-    textarea {
+    textarea,
+    select {
       font: inherit;
     }
 
     button {
       cursor: pointer;
     }
-
-    /* ==============================
-       頁首
-    ============================== */
 
     .site-header {
       padding: 42px 20px 42px;
@@ -91,7 +85,6 @@
 
     .site-header h1 {
       margin: 0;
-
       font-family:
         "DFKai-SB",
         "BiauKai",
@@ -111,14 +104,10 @@
       opacity: 0.82;
     }
 
-    /* ==============================
-       主要容器
-    ============================== */
-
     .container {
       width: min(980px, calc(100% - 24px));
       margin: -22px auto 0;
-      padding-bottom: 170px;
+      padding-bottom: 180px;
     }
 
     .card {
@@ -129,10 +118,6 @@
       border-radius: var(--radius);
       box-shadow: var(--shadow);
     }
-
-    /* ==============================
-       區塊標題
-    ============================== */
 
     .section-title {
       display: flex;
@@ -168,10 +153,6 @@
       line-height: 1.7;
     }
 
-    /* ==============================
-       基本資料欄位
-    ============================== */
-
     .form-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -195,14 +176,14 @@
     input[type="tel"],
     input[type="datetime-local"],
     input[type="number"],
-    textarea {
+    textarea,
+    select {
       width: 100%;
       color: var(--black);
       background: white;
       border: 1px solid #cccccc;
       border-radius: 12px;
       outline: none;
-
       transition:
         border-color 0.2s,
         box-shadow 0.2s;
@@ -210,7 +191,8 @@
 
     input[type="text"],
     input[type="tel"],
-    input[type="datetime-local"] {
+    input[type="datetime-local"],
+    select {
       height: 48px;
       padding: 0 14px;
     }
@@ -222,130 +204,139 @@
     }
 
     input:focus,
-    textarea:focus {
+    textarea:focus,
+    select:focus {
       border-color: var(--black);
       box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.08);
     }
 
     .error-field {
       border-color: var(--danger) !important;
-
-      box-shadow:
-        0 0 0 3px rgba(180, 35, 24, 0.12) !important;
+      box-shadow: 0 0 0 3px rgba(180, 35, 24, 0.12) !important;
     }
 
-    /* ==============================
-       菜單選項
-    ============================== */
+    /* 主餐區 */
 
-    .menu-list {
+    .meal-list {
       display: grid;
-      gap: 12px;
+      gap: 18px;
     }
 
-    .menu-option {
-      position: relative;
+    .meal-card {
+      overflow: hidden;
+      background: #ffffff;
+      border: 2px solid #111111;
+      border-radius: 16px;
+    }
 
+    .meal-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 15px 17px;
+      color: white;
+      background: #111111;
+    }
+
+    .meal-card-header h3 {
+      margin: 0;
+      font-size: 19px;
+    }
+
+    .remove-meal-button {
+      padding: 7px 12px;
+      color: white;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .remove-meal-button:hover {
+      color: #111111;
+      background: white;
+    }
+
+    .meal-card-body {
+      display: grid;
+      gap: 21px;
+      padding: 18px;
+    }
+
+    .meal-subtitle {
+      margin: 0 0 11px;
+      font-size: 16px;
+    }
+
+    .dish-options {
+      display: grid;
+      gap: 10px;
+    }
+
+    .dish-option {
+      position: relative;
       display: grid;
       grid-template-columns: auto 1fr auto;
       align-items: center;
-      gap: 14px;
-
-      padding: 16px;
-
+      gap: 12px;
+      padding: 14px;
       background: white;
-      border: 1px solid var(--light-gray);
-      border-radius: 14px;
-
+      border: 1px solid #d5d5d5;
+      border-radius: 13px;
       cursor: pointer;
-
-      transition:
-        border-color 0.2s,
-        background-color 0.2s,
-        transform 0.2s;
+      transition: 0.2s;
     }
 
-    .menu-option:hover {
-      border-color: #888888;
-      transform: translateY(-1px);
+    .dish-option:hover {
+      border-color: #777777;
     }
 
-    .menu-option:has(input:checked) {
-      border-color: var(--black);
-      background: #f6f6f6;
+    .dish-option:has(input:checked) {
+      background: #f5f5f5;
+      border-color: #111111;
     }
 
-    .menu-option input {
+    .dish-option input {
       position: absolute;
       opacity: 0;
       pointer-events: none;
     }
 
-    .check-shape {
+    .radio-shape {
       display: grid;
       place-items: center;
-
-      width: 23px;
-      height: 23px;
-
-      border: 2px solid var(--black);
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      border: 2px solid #111111;
       border-radius: 50%;
     }
 
-    input[type="checkbox"] + .check-shape {
-      border-radius: 5px;
-    }
-
-    .menu-option input:checked + .check-shape::after {
+    .dish-option input:checked + .radio-shape::after {
       content: "";
-
-      width: 11px;
-      height: 11px;
-
-      background: var(--black);
+      width: 10px;
+      height: 10px;
+      background: #111111;
       border-radius: 50%;
     }
 
-    .menu-option input[type="checkbox"]:checked
-      + .check-shape::after {
-      border-radius: 2px;
-    }
-
-    .menu-copy {
-      min-width: 0;
-    }
-
-    .menu-copy strong {
+    .dish-name strong {
       display: block;
-      font-size: 18px;
+      font-size: 17px;
     }
 
-    .menu-copy small {
+    .dish-name small {
       display: block;
-      margin-top: 4px;
+      margin-top: 3px;
       color: var(--gray);
-      line-height: 1.65;
+      line-height: 1.55;
     }
 
-    .menu-price {
+    .dish-price {
       white-space: nowrap;
-      font-size: 17px;
       font-weight: 800;
-    }
-
-    /* ==============================
-       辣度與配料
-    ============================== */
-
-    .subsection {
-      margin-top: 22px;
-      padding-top: 20px;
-      border-top: 1px dashed #bbbbbb;
-    }
-
-    .subsection h3 {
-      margin: 0 0 12px;
-      font-size: 17px;
     }
 
     .chip-list {
@@ -367,45 +358,110 @@
 
     .chip span {
       display: inline-block;
-
       min-width: 76px;
       padding: 10px 17px;
-
-      color: var(--black);
+      color: #111111;
       background: white;
-
       border: 1px solid #aaaaaa;
       border-radius: 999px;
-
       text-align: center;
       font-weight: 700;
-
-      transition:
-        color 0.2s,
-        background-color 0.2s,
-        border-color 0.2s;
+      transition: 0.2s;
     }
 
     .chip input:checked + span {
       color: white;
-      background: var(--black);
-      border-color: var(--black);
+      background: #111111;
+      border-color: #111111;
+    }
+
+    .meal-addon-box {
+      display: grid;
+      gap: 10px;
+    }
+
+    .addon-option {
+      position: relative;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 12px;
+      padding: 14px;
+      border: 1px solid #cccccc;
+      border-radius: 13px;
+      cursor: pointer;
+    }
+
+    .addon-option:has(input:checked) {
+      background: #f5f5f5;
+      border-color: #111111;
+    }
+
+    .addon-option input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .checkbox-shape {
+      display: grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border: 2px solid #111111;
+      border-radius: 5px;
+    }
+
+    .addon-option input:checked + .checkbox-shape::after {
+      content: "";
+      width: 10px;
+      height: 10px;
+      background: #111111;
+      border-radius: 2px;
+    }
+
+    .meal-price-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 15px;
+      border-top: 1px dashed #bdbdbd;
+      font-weight: 800;
+    }
+
+    .add-meal-button {
+      width: 100%;
+      margin-top: 18px;
+      padding: 15px;
+      color: white;
+      background: var(--green);
+      border: 0;
+      border-radius: 13px;
+      font-weight: 800;
+      font-size: 16px;
+    }
+
+    .add-meal-button:hover {
+      background: #0f613d;
+    }
+
+    .meal-limit-note {
+      margin: 12px 0 0;
+      color: var(--gray);
+      text-align: center;
+      font-size: 13px;
     }
 
     .ingredient-description {
-      margin-top: 22px;
+      margin-top: 18px;
       padding: 14px 16px;
-
       color: #4f4d49;
       background: #f5f3ef;
-
       border-radius: 12px;
       line-height: 1.75;
     }
 
-    /* ==============================
-       餡餅數量
-    ============================== */
+    /* 餡餅 */
 
     .quantity-list {
       display: grid;
@@ -416,9 +472,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 18px;
-
       padding: 16px 0;
-
       border-bottom: 1px dashed #cccccc;
     }
 
@@ -444,12 +498,9 @@
     .stepper button {
       height: 42px;
       padding: 0;
-
-      color: var(--black);
+      color: #111111;
       background: #f2f2f2;
-
       border: 1px solid #aaaaaa;
-
       font-size: 22px;
     }
 
@@ -464,12 +515,9 @@
     .stepper input {
       height: 42px;
       padding: 0;
-
       text-align: center;
-
       border-width: 1px 0;
       border-radius: 0;
-
       appearance: textfield;
     }
 
@@ -479,14 +527,12 @@
       margin: 0;
     }
 
-    /* ==============================
-       訂單明細
-    ============================== */
+    /* 明細 */
 
     .summary-card {
       overflow: hidden;
       padding: 0;
-      border: 2px solid var(--black);
+      border: 2px solid #111111;
     }
 
     .summary-header {
@@ -494,11 +540,9 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-
       padding: 20px 24px;
-
       color: white;
-      background: var(--black);
+      background: #111111;
     }
 
     .summary-header small {
@@ -517,10 +561,8 @@
     .summary-status {
       padding: 5px 11px;
       white-space: nowrap;
-
       border: 1px solid rgba(255, 255, 255, 0.5);
       border-radius: 999px;
-
       font-size: 12px;
     }
 
@@ -539,9 +581,7 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 14px;
-
       padding-bottom: 16px;
-
       border-bottom: 1px solid #dddddd;
     }
 
@@ -553,31 +593,50 @@
       color: var(--gray);
     }
 
-    .order-items {
+    .summary-meal-list {
       display: grid;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .summary-meal {
+      padding: 14px;
+      background: #f6f6f6;
+      border-radius: 12px;
+    }
+
+    .summary-meal-title {
+      display: flex;
+      justify-content: space-between;
       gap: 12px;
-      margin-top: 17px;
+      margin-bottom: 8px;
+      font-weight: 800;
     }
 
-    .order-item {
+    .summary-meal p {
+      margin: 4px 0;
+      line-height: 1.6;
+    }
+
+    .summary-pie-list {
       display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 16px;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px dashed #aaaaaa;
     }
 
-    .order-item small {
-      display: block;
-      margin-top: 2px;
-      color: var(--gray);
+    .summary-pie-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
     }
 
     .summary-extra {
       display: grid;
       gap: 7px;
-
       margin-top: 18px;
       padding: 14px;
-
       background: #f5f5f5;
       border-radius: 11px;
     }
@@ -590,12 +649,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-
       padding: 17px 24px;
-
       background: white;
-      border-top: 2px solid var(--black);
-
+      border-top: 2px solid #111111;
       font-size: 20px;
     }
 
@@ -605,12 +661,9 @@
 
     .store-info {
       padding: 18px 24px 22px;
-
       color: #555555;
       background: white;
-
       border-top: 1px dashed #aaaaaa;
-
       text-align: center;
       font-size: 14px;
     }
@@ -619,12 +672,10 @@
       margin: 4px 0;
     }
 
-    /* ==============================
-       回傳說明
-    ============================== */
+    /* 回傳說明 */
 
     .instruction-card {
-      border: 2px solid var(--black);
+      border: 2px solid #111111;
     }
 
     .instruction-step {
@@ -632,26 +683,17 @@
       grid-template-columns: 38px 1fr;
       align-items: start;
       gap: 13px;
-
       margin-bottom: 17px;
-    }
-
-    .instruction-step:last-of-type {
-      margin-bottom: 0;
     }
 
     .instruction-step-number {
       display: grid;
       place-items: center;
-
       width: 36px;
       height: 36px;
-
       color: white;
-      background: var(--black);
-
+      background: #111111;
       border-radius: 50%;
-
       font-size: 14px;
       font-weight: 800;
     }
@@ -664,67 +706,50 @@
     .instruction-warning {
       margin-top: 20px;
       padding: 15px 16px;
-
       color: #7a1c1c;
-      background: var(--danger-background);
-
+      background: var(--danger-light);
       border: 1px solid #efb5b5;
       border-radius: 12px;
-
       font-weight: 700;
       line-height: 1.75;
     }
 
-    /* ==============================
-       固定操作按鈕
-    ============================== */
+    /* 固定按鈕 */
 
     .action-bar {
       position: fixed;
       z-index: 20;
-
       left: 50%;
       bottom: 12px;
-
       width: min(950px, calc(100% - 20px));
-
       transform: translateX(-50%);
-
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-
       padding: 12px;
-
       background: rgba(255, 255, 255, 0.94);
-
       border: 1px solid #dddddd;
       border-radius: 17px;
-
-      box-shadow:
-        0 18px 45px rgba(0, 0, 0, 0.2);
-
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.2);
       backdrop-filter: blur(12px);
     }
 
     .action-button {
       min-height: 50px;
       padding: 11px 14px;
-
       border: 0;
       border-radius: 12px;
-
       font-weight: 800;
     }
 
     .gray-button {
-      color: var(--black);
+      color: #111111;
       background: #e9e9e9;
     }
 
     .black-button {
       color: white;
-      background: var(--black);
+      background: #111111;
     }
 
     .action-button:disabled {
@@ -732,40 +757,26 @@
       opacity: 0.6;
     }
 
-    /* ==============================
-       提示訊息
-    ============================== */
-
     .toast {
       position: fixed;
       z-index: 100;
-
       left: 50%;
       bottom: 92px;
-
       transform: translate(-50%, 20px);
-
       padding: 11px 17px;
-
       color: white;
       background: #111111;
-
       border-radius: 999px;
-
       opacity: 0;
       pointer-events: none;
-
       transition: 0.25s;
+      text-align: center;
     }
 
     .toast.show {
       transform: translate(-50%, 0);
       opacity: 1;
     }
-
-    /* ==============================
-       手機版
-    ============================== */
 
     @media (max-width: 760px) {
       .form-grid,
@@ -781,27 +792,27 @@
         padding: 0;
       }
 
-      .menu-option {
+      .dish-option {
         grid-template-columns: auto 1fr;
       }
 
-      .menu-price {
+      .dish-price {
         grid-column: 2;
       }
 
       .container {
-        padding-bottom: 175px;
+        padding-bottom: 180px;
       }
     }
 
     @media (max-width: 480px) {
       .container {
         width: calc(100% - 16px);
-        padding-bottom: 220px;
+        padding-bottom: 225px;
       }
 
       .site-header {
-        padding: 34px 14px 34px;
+        padding: 34px 14px;
       }
 
       .site-header h1 {
@@ -826,7 +837,6 @@
 
 <body>
 
-  <!-- 網頁標題 -->
   <header class="site-header">
     <p class="english-title">
       ZHANG JI PRIVATE KITCHEN
@@ -854,7 +864,6 @@
         <div class="form-grid">
 
           <label class="field">
-
             <span class="field-title">
               姓名
               <span class="required">*</span>
@@ -866,11 +875,9 @@
               placeholder="請輸入姓名"
               autocomplete="name"
             >
-
           </label>
 
           <label class="field">
-
             <span class="field-title">
               電話
               <span class="required">*</span>
@@ -883,11 +890,9 @@
               placeholder="例：0912-345-678"
               autocomplete="tel"
             >
-
           </label>
 
           <label class="field">
-
             <span class="field-title">
               取餐時間
               <span class="required">*</span>
@@ -897,7 +902,6 @@
               id="pickupTime"
               type="datetime-local"
             >
-
           </label>
 
         </div>
@@ -912,233 +916,30 @@
         </div>
 
         <p class="section-note">
-          主餐請選擇一項，每份150元。
+          每份主餐都可以分別選擇餐點、辣度、配料及白飯。
         </p>
 
         <div
-          class="menu-list"
-          id="mainDishArea"
+          class="meal-list"
+          id="mealList"
+        ></div>
+
+        <button
+          type="button"
+          class="add-meal-button"
+          id="addMealButton"
         >
-
-          <!-- 酸菜魚 -->
-          <label class="menu-option">
-
-            <input
-              type="radio"
-              name="mainDish"
-              value="酸菜魚"
-              data-price="150"
-            >
-
-            <span class="check-shape"></span>
-
-            <span class="menu-copy">
-
-              <strong>酸菜魚</strong>
-
-              <small>
-                內容物：高麗菜、金針菇、豆皮、魚丸、豬肚、
-                川耳，另附冬粉與油條。
-              </small>
-
-            </span>
-
-            <span class="menu-price">
-              150元
-            </span>
-
-          </label>
-
-          <!-- 麻辣水煮牛 -->
-          <label class="menu-option">
-
-            <input
-              type="radio"
-              name="mainDish"
-              value="麻辣水煮牛"
-              data-price="150"
-            >
-
-            <span class="check-shape"></span>
-
-            <span class="menu-copy">
-
-              <strong>麻辣水煮牛</strong>
-
-              <small>
-                內容物：高麗菜、金針菇、豆皮、魚丸、豬肚、
-                川耳，另附冬粉與油條。
-              </small>
-
-            </span>
-
-            <span class="menu-price">
-              150元
-            </span>
-
-          </label>
-
-          <!-- 豬肚雞 -->
-          <label class="menu-option">
-
-            <input
-              type="radio"
-              name="mainDish"
-              value="豬肚雞"
-              data-price="150"
-            >
-
-            <span class="check-shape"></span>
-
-            <span class="menu-copy">
-
-              <strong>豬肚雞</strong>
-
-              <small>
-                限量需預購。內容物：高麗菜、金針菇、豆皮、
-                魚丸、豬肚、川耳，另附冬粉與油條。
-              </small>
-
-            </span>
-
-            <span class="menu-price">
-              150元
-            </span>
-
-          </label>
-
-        </div>
-
-        <!-- 辣度 -->
-        <div
-          class="subsection"
-          id="spiceArea"
-        >
-
-          <h3>辣度選擇（請擇一）</h3>
-
-          <div class="chip-list">
-
-            <label class="chip">
-
-              <input
-                type="radio"
-                name="spice"
-                value="不辣"
-              >
-
-              <span>不辣</span>
-
-            </label>
-
-            <label class="chip">
-
-              <input
-                type="radio"
-                name="spice"
-                value="小辣"
-              >
-
-              <span>小辣</span>
-
-            </label>
-
-            <label class="chip">
-
-              <input
-                type="radio"
-                name="spice"
-                value="中辣"
-              >
-
-              <span>中辣</span>
-
-            </label>
-
-            <label class="chip">
-
-              <input
-                type="radio"
-                name="spice"
-                value="大辣"
-              >
-
-              <span>大辣</span>
-
-            </label>
-
-          </div>
-        </div>
-
-        <!-- 配料 -->
-        <div class="subsection">
-
-          <h3>配料選擇（可複選）</h3>
-
-          <div class="chip-list">
-
-            <label class="chip">
-
-              <input
-                type="checkbox"
-                name="topping"
-                value="香菜"
-              >
-
-              <span>香菜</span>
-
-            </label>
-
-            <label class="chip">
-
-              <input
-                type="checkbox"
-                name="topping"
-                value="蔥花"
-              >
-
-              <span>蔥花</span>
-
-            </label>
-
-          </div>
-        </div>
-
-        <!-- 白飯 -->
-        <div class="subsection">
-
-          <h3>加點區</h3>
-
-          <label class="menu-option">
-
-            <input
-              id="rice"
-              type="checkbox"
-              value="白飯"
-              data-price="10"
-            >
-
-            <span class="check-shape"></span>
-
-            <span class="menu-copy">
-              <strong>白飯</strong>
-            </span>
-
-            <span class="menu-price">
-              +10元
-            </span>
-
-          </label>
-
-        </div>
+          ＋ 新增一份主餐
+        </button>
+
+        <p class="meal-limit-note">
+          最多可新增10份主餐。
+        </p>
 
         <div class="ingredient-description">
-
-          <strong>主餐內容物皆相同：</strong>
-
+          <strong>主餐內容物：</strong>
           高麗菜、金針菇、豆皮、魚丸、豬肚、川耳，
           外帶另附冬粉與油條。
-
         </div>
 
       </section>
@@ -1157,34 +958,18 @@
 
         <div class="quantity-list">
 
-          <!-- 招牌蔥肉餡餅 -->
           <div
             class="quantity-item"
             data-name="招牌蔥肉餡餅"
             data-price="65"
           >
-
             <div class="quantity-name">
-
-              <strong>
-                招牌蔥肉餡餅
-              </strong>
-
-              <small>
-                65元／份
-              </small>
-
+              <strong>招牌蔥肉餡餅</strong>
+              <small>65元／份</small>
             </div>
 
             <div class="stepper">
-
-              <button
-                type="button"
-                class="minus"
-                aria-label="減少招牌蔥肉餡餅數量"
-              >
-                −
-              </button>
+              <button type="button" class="minus">−</button>
 
               <input
                 class="quantity"
@@ -1193,48 +978,24 @@
                 max="99"
                 value="0"
                 inputmode="numeric"
-                aria-label="招牌蔥肉餡餅數量"
               >
 
-              <button
-                type="button"
-                class="plus"
-                aria-label="增加招牌蔥肉餡餅數量"
-              >
-                ＋
-              </button>
-
+              <button type="button" class="plus">＋</button>
             </div>
           </div>
 
-          <!-- 起司洋蔥牛肉餡餅 -->
           <div
             class="quantity-item"
             data-name="起司洋蔥牛肉餡餅"
             data-price="90"
           >
-
             <div class="quantity-name">
-
-              <strong>
-                起司洋蔥牛肉餡餅
-              </strong>
-
-              <small>
-                90元／份
-              </small>
-
+              <strong>起司洋蔥牛肉餡餅</strong>
+              <small>90元／份</small>
             </div>
 
             <div class="stepper">
-
-              <button
-                type="button"
-                class="minus"
-                aria-label="減少起司洋蔥牛肉餡餅數量"
-              >
-                −
-              </button>
+              <button type="button" class="minus">−</button>
 
               <input
                 class="quantity"
@@ -1243,48 +1004,24 @@
                 max="99"
                 value="0"
                 inputmode="numeric"
-                aria-label="起司洋蔥牛肉餡餅數量"
               >
 
-              <button
-                type="button"
-                class="plus"
-                aria-label="增加起司洋蔥牛肉餡餅數量"
-              >
-                ＋
-              </button>
-
+              <button type="button" class="plus">＋</button>
             </div>
           </div>
 
-          <!-- 韭菜餡餅 -->
           <div
             class="quantity-item"
             data-name="韭菜餡餅"
             data-price="65"
           >
-
             <div class="quantity-name">
-
-              <strong>
-                韭菜餡餅
-              </strong>
-
-              <small>
-                65元／份
-              </small>
-
+              <strong>韭菜餡餅</strong>
+              <small>65元／份</small>
             </div>
 
             <div class="stepper">
-
-              <button
-                type="button"
-                class="minus"
-                aria-label="減少韭菜餡餅數量"
-              >
-                −
-              </button>
+              <button type="button" class="minus">−</button>
 
               <input
                 class="quantity"
@@ -1293,48 +1030,24 @@
                 max="99"
                 value="0"
                 inputmode="numeric"
-                aria-label="韭菜餡餅數量"
               >
 
-              <button
-                type="button"
-                class="plus"
-                aria-label="增加韭菜餡餅數量"
-              >
-                ＋
-              </button>
-
+              <button type="button" class="plus">＋</button>
             </div>
           </div>
 
-          <!-- 高麗菜餡餅 -->
           <div
             class="quantity-item"
             data-name="高麗菜餡餅（鍋邊素）"
             data-price="65"
           >
-
             <div class="quantity-name">
-
-              <strong>
-                高麗菜餡餅（鍋邊素）
-              </strong>
-
-              <small>
-                65元／份
-              </small>
-
+              <strong>高麗菜餡餅（鍋邊素）</strong>
+              <small>65元／份</small>
             </div>
 
             <div class="stepper">
-
-              <button
-                type="button"
-                class="minus"
-                aria-label="減少高麗菜餡餅數量"
-              >
-                −
-              </button>
+              <button type="button" class="minus">−</button>
 
               <input
                 class="quantity"
@@ -1343,17 +1056,9 @@
                 max="99"
                 value="0"
                 inputmode="numeric"
-                aria-label="高麗菜餡餅數量"
               >
 
-              <button
-                type="button"
-                class="plus"
-                aria-label="增加高麗菜餡餅數量"
-              >
-                ＋
-              </button>
-
+              <button type="button" class="plus">＋</button>
             </div>
           </div>
 
@@ -1369,7 +1074,6 @@
         </div>
 
         <label class="field">
-
           <span class="field-title">
             其他需求
           </span>
@@ -1377,9 +1081,8 @@
           <textarea
             id="customerNote"
             maxlength="300"
-            placeholder="例如：不要油條、不要香菜、餐點分開裝、抵達前請電話通知……"
+            placeholder="例如：餐點分開裝、抵達前請電話通知……"
           ></textarea>
-
         </label>
 
       </section>
@@ -1410,12 +1113,10 @@
           class="summary-content"
           id="summaryContent"
         >
-
           <p class="summary-empty">
             請填寫訂購資料並選擇餐點，
             訂單明細會自動顯示在這裡。
           </p>
-
         </div>
 
         <div class="total">
@@ -1435,23 +1136,17 @@
             <strong>張記私房菜</strong>
           </p>
 
-          <p>
-            營業地點：大慶夜市
-          </p>
+          <p>營業地點：大慶夜市</p>
 
-          <p>
-            預約電話：0933-427-472
-          </p>
+          <p>預約電話：0933-427-472</p>
 
-          <p>
-            LINE：li791011
-          </p>
+          <p>LINE：li791011</p>
 
         </div>
 
       </section>
 
-      <!-- 訂單回傳說明 -->
+      <!-- 回傳說明 -->
       <section class="card instruction-card">
 
         <div class="section-title">
@@ -1460,43 +1155,31 @@
         </div>
 
         <div class="instruction-step">
-
-          <span class="instruction-step-number">
-            1
-          </span>
+          <span class="instruction-step-number">1</span>
 
           <p>
             請先確認上方顯示的餐點、數量、取餐時間及總金額是否正確。
           </p>
-
         </div>
 
         <div class="instruction-step">
-
-          <span class="instruction-step-number">
-            2
-          </span>
+          <span class="instruction-step-number">2</span>
 
           <p>
-            確認訂單內容後，請點擊畫面下方的
-            <strong>「儲存點餐明細」</strong>
-            按鈕，將訂單明細圖片儲存到手機。
+            確認後請點擊畫面下方的
+            <strong>「儲存點餐明細」</strong>，
+            將訂單明細圖片儲存到手機。
           </p>
-
         </div>
 
         <div class="instruction-step">
-
-          <span class="instruction-step-number">
-            3
-          </span>
+          <span class="instruction-step-number">3</span>
 
           <p>
             圖片儲存完成後，請返回
             <strong>張記私房菜官方LINE聊天室</strong>，
-            將剛才儲存的點餐明細圖片回傳給店家。
+            將點餐明細圖片回傳給店家。
           </p>
-
         </div>
 
         <div class="instruction-warning">
@@ -1510,7 +1193,7 @@
 
   </main>
 
-  <!-- 底部操作按鈕 -->
+  <!-- 底部按鈕 -->
   <div class="action-bar">
 
     <button
@@ -1531,7 +1214,6 @@
 
   </div>
 
-  <!-- 操作提示 -->
   <div
     class="toast"
     id="toast"
@@ -1539,18 +1221,21 @@
     aria-live="polite"
   ></div>
 
-  <!-- 產生訂單圖片的套件 -->
   <script
     src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"
   ></script>
 
   <script>
-    /* ==============================
-       取得頁面元素
-    ============================== */
+    const MAX_MEALS = 10;
 
     const orderForm =
       document.getElementById("orderForm");
+
+    const mealList =
+      document.getElementById("mealList");
+
+    const addMealButton =
+      document.getElementById("addMealButton");
 
     const summaryCard =
       document.getElementById("summaryCard");
@@ -1564,37 +1249,27 @@
     const totalAmount =
       document.getElementById("totalAmount");
 
-    const toast =
-      document.getElementById("toast");
-
     const copyButton =
       document.getElementById("copyButton");
 
     const saveButton =
       document.getElementById("saveButton");
 
+    const toast =
+      document.getElementById("toast");
 
-    /* ==============================
-       顯示提示訊息
-    ============================== */
 
     function showToast(message) {
       toast.textContent = message;
-
       toast.classList.add("show");
 
       clearTimeout(showToast.timer);
 
-      showToast.timer =
-        setTimeout(function () {
-          toast.classList.remove("show");
-        }, 2400);
+      showToast.timer = setTimeout(function () {
+        toast.classList.remove("show");
+      }, 2500);
     }
 
-
-    /* ==============================
-       防止輸入內容破壞HTML
-    ============================== */
 
     function escapeHTML(text = "") {
       return String(text).replace(
@@ -1614,17 +1289,12 @@
     }
 
 
-    /* ==============================
-       格式化取餐時間
-    ============================== */
-
     function formatPickupTime(value) {
       if (!value) {
         return "未填寫";
       }
 
-      const date =
-        new Date(value);
+      const date = new Date(value);
 
       if (Number.isNaN(date.getTime())) {
         return value;
@@ -1645,9 +1315,476 @@
     }
 
 
-    /* ==============================
-       取得訂單資料
-    ============================== */
+    function createMealCard() {
+      const mealId =
+        "meal-" +
+        Date.now() +
+        "-" +
+        Math.random().toString(16).slice(2);
+
+      const card =
+        document.createElement("article");
+
+      card.className = "meal-card";
+      card.dataset.mealId = mealId;
+
+      card.innerHTML = `
+        <div class="meal-card-header">
+
+          <h3 class="meal-title">
+            第1份主餐
+          </h3>
+
+          <button
+            type="button"
+            class="remove-meal-button"
+          >
+            刪除此份
+          </button>
+
+        </div>
+
+        <div class="meal-card-body">
+
+          <div>
+
+            <h4 class="meal-subtitle">
+              選擇餐點
+              <span class="required">*</span>
+            </h4>
+
+            <div class="dish-options">
+
+              <label class="dish-option">
+
+                <input
+                  type="radio"
+                  name="dish-${mealId}"
+                  value="酸菜魚"
+                  data-price="150"
+                >
+
+                <span class="radio-shape"></span>
+
+                <span class="dish-name">
+                  <strong>酸菜魚</strong>
+                  <small>
+                    高麗菜、金針菇、豆皮、魚丸、豬肚、川耳，
+                    另附冬粉與油條。
+                  </small>
+                </span>
+
+                <span class="dish-price">
+                  150元
+                </span>
+
+              </label>
+
+              <label class="dish-option">
+
+                <input
+                  type="radio"
+                  name="dish-${mealId}"
+                  value="麻辣水煮牛"
+                  data-price="150"
+                >
+
+                <span class="radio-shape"></span>
+
+                <span class="dish-name">
+                  <strong>麻辣水煮牛</strong>
+                  <small>
+                    高麗菜、金針菇、豆皮、魚丸、豬肚、川耳，
+                    另附冬粉與油條。
+                  </small>
+                </span>
+
+                <span class="dish-price">
+                  150元
+                </span>
+
+              </label>
+
+              <label class="dish-option">
+
+                <input
+                  type="radio"
+                  name="dish-${mealId}"
+                  value="豬肚雞"
+                  data-price="150"
+                >
+
+                <span class="radio-shape"></span>
+
+                <span class="dish-name">
+                  <strong>豬肚雞</strong>
+                  <small>
+                    限量需預購。高麗菜、金針菇、豆皮、魚丸、
+                    豬肚、川耳，另附冬粉與油條。
+                  </small>
+                </span>
+
+                <span class="dish-price">
+                  150元
+                </span>
+
+              </label>
+
+            </div>
+
+          </div>
+
+          <div>
+
+            <h4 class="meal-subtitle">
+              辣度
+              <span class="required">*</span>
+            </h4>
+
+            <div class="chip-list">
+
+              <label class="chip">
+                <input
+                  type="radio"
+                  name="spice-${mealId}"
+                  value="不辣"
+                >
+                <span>不辣</span>
+              </label>
+
+              <label class="chip">
+                <input
+                  type="radio"
+                  name="spice-${mealId}"
+                  value="小辣"
+                >
+                <span>小辣</span>
+              </label>
+
+              <label class="chip">
+                <input
+                  type="radio"
+                  name="spice-${mealId}"
+                  value="中辣"
+                >
+                <span>中辣</span>
+              </label>
+
+              <label class="chip">
+                <input
+                  type="radio"
+                  name="spice-${mealId}"
+                  value="大辣"
+                >
+                <span>大辣</span>
+              </label>
+
+            </div>
+
+          </div>
+
+          <div>
+
+            <h4 class="meal-subtitle">
+              配料
+            </h4>
+
+            <div class="chip-list">
+
+              <label class="chip">
+                <input
+                  type="checkbox"
+                  class="meal-topping"
+                  value="香菜"
+                >
+                <span>香菜</span>
+              </label>
+
+              <label class="chip">
+                <input
+                  type="checkbox"
+                  class="meal-topping"
+                  value="蔥花"
+                >
+                <span>蔥花</span>
+              </label>
+
+            </div>
+
+          </div>
+
+          <div class="meal-addon-box">
+
+            <h4 class="meal-subtitle">
+              加點
+            </h4>
+
+            <label class="addon-option">
+
+              <input
+                type="checkbox"
+                class="meal-rice"
+                value="白飯"
+                data-price="10"
+              >
+
+              <span class="checkbox-shape"></span>
+
+              <strong>白飯</strong>
+
+              <strong>+10元</strong>
+
+            </label>
+
+          </div>
+
+          <div class="meal-price-line">
+
+            <span>此份小計</span>
+
+            <span>
+              <span class="meal-subtotal">
+                0
+              </span>
+              元
+            </span>
+
+          </div>
+
+        </div>
+      `;
+
+      mealList.appendChild(card);
+
+      card
+        .querySelector(".remove-meal-button")
+        .addEventListener(
+          "click",
+          function () {
+            if (
+              mealList.querySelectorAll(".meal-card").length === 1
+            ) {
+              showToast("至少需要保留一份主餐");
+              return;
+            }
+
+            card.remove();
+            renumberMeals();
+            renderSummary();
+          }
+        );
+
+      card.addEventListener(
+        "input",
+        function () {
+          updateMealSubtotal(card);
+          renderSummary();
+        }
+      );
+
+      card.addEventListener(
+        "change",
+        function () {
+          updateMealSubtotal(card);
+          renderSummary();
+        }
+      );
+
+      renumberMeals();
+      updateMealSubtotal(card);
+      renderSummary();
+    }
+
+
+    function renumberMeals() {
+      const mealCards =
+        [...mealList.querySelectorAll(".meal-card")];
+
+      mealCards.forEach(function (card, index) {
+        card.dataset.mealNumber = index + 1;
+
+        card
+          .querySelector(".meal-title")
+          .textContent =
+            "第" + (index + 1) + "份主餐";
+      });
+
+      addMealButton.disabled =
+        mealCards.length >= MAX_MEALS;
+
+      addMealButton.textContent =
+        mealCards.length >= MAX_MEALS
+          ? "已達主餐數量上限"
+          : "＋ 新增一份主餐";
+    }
+
+
+    function updateMealSubtotal(card) {
+      const selectedDish =
+        card.querySelector(
+          'input[type="radio"][name^="dish-"]:checked'
+        );
+
+      const rice =
+        card.querySelector(".meal-rice");
+
+      let subtotal = 0;
+
+      if (selectedDish) {
+        subtotal += Number(selectedDish.dataset.price);
+      }
+
+      if (rice.checked) {
+        subtotal += Number(rice.dataset.price);
+      }
+
+      card
+        .querySelector(".meal-subtotal")
+        .textContent = subtotal;
+    }
+
+
+    function getMealsData() {
+      const cards =
+        [...mealList.querySelectorAll(".meal-card")];
+
+      return cards.map(function (card, index) {
+        const selectedDish =
+          card.querySelector(
+            'input[type="radio"][name^="dish-"]:checked'
+          );
+
+        const selectedSpice =
+          card.querySelector(
+            'input[type="radio"][name^="spice-"]:checked'
+          );
+
+        const toppings =
+          [
+            ...card.querySelectorAll(
+              ".meal-topping:checked"
+            )
+          ].map(function (input) {
+            return input.value;
+          });
+
+        const rice =
+          card.querySelector(".meal-rice");
+
+        const dishPrice =
+          selectedDish
+            ? Number(selectedDish.dataset.price)
+            : 0;
+
+        const ricePrice =
+          rice.checked
+            ? Number(rice.dataset.price)
+            : 0;
+
+        return {
+          number: index + 1,
+
+          dish:
+            selectedDish
+              ? selectedDish.value
+              : "",
+
+          dishPrice:
+            dishPrice,
+
+          spice:
+            selectedSpice
+              ? selectedSpice.value
+              : "",
+
+          toppings:
+            toppings,
+
+          rice:
+            rice.checked,
+
+          ricePrice:
+            ricePrice,
+
+          subtotal:
+            dishPrice + ricePrice,
+
+          complete:
+            Boolean(
+              selectedDish &&
+              selectedSpice
+            )
+        };
+      });
+    }
+
+
+    function getPieData() {
+      const pies = [];
+
+      let total = 0;
+
+      document
+        .querySelectorAll(".quantity-item")
+        .forEach(function (row) {
+          const quantityInput =
+            row.querySelector(".quantity");
+
+          let quantity =
+            Number.parseInt(
+              quantityInput.value,
+              10
+            );
+
+          if (!Number.isFinite(quantity)) {
+            quantity = 0;
+          }
+
+          quantity =
+            Math.max(
+              0,
+              Math.min(99, quantity)
+            );
+
+          quantityInput.value = quantity;
+
+          if (quantity > 0) {
+            const name =
+              row.dataset.name;
+
+            const price =
+              Number(row.dataset.price);
+
+            const subtotal =
+              price * quantity;
+
+            pies.push({
+              name:
+                name,
+
+              price:
+                price,
+
+              quantity:
+                quantity,
+
+              subtotal:
+                subtotal
+            });
+
+            total += subtotal;
+          }
+        });
+
+      return {
+        items:
+          pies,
+
+        total:
+          total
+      };
+    }
+
 
     function getOrderData() {
       const customerName =
@@ -1673,147 +1810,16 @@
           .value
           .trim();
 
-      const selectedMainDish =
-        document.querySelector(
-          'input[name="mainDish"]:checked'
-        );
+      const meals =
+        getMealsData();
 
-      const selectedSpice =
-        document.querySelector(
-          'input[name="spice"]:checked'
-        );
+      const pieData =
+        getPieData();
 
-      const selectedToppings =
-        [
-          ...document.querySelectorAll(
-            'input[name="topping"]:checked'
-          )
-        ].map(function (input) {
-          return input.value;
-        });
-
-      const riceChecked =
-        document
-          .getElementById("rice")
-          .checked;
-
-      const items = [];
-
-      let total = 0;
-
-
-      /* 主餐 */
-
-      if (selectedMainDish) {
-        const mainDishPrice =
-          Number(
-            selectedMainDish.dataset.price
-          );
-
-        items.push({
-          name:
-            selectedMainDish.value,
-
-          quantity:
-            1,
-
-          price:
-            mainDishPrice,
-
-          subtotal:
-            mainDishPrice
-        });
-
-        total += mainDishPrice;
-      }
-
-
-      /* 白飯 */
-
-      if (riceChecked) {
-        const riceInput =
-          document.getElementById("rice");
-
-        const ricePrice =
-          Number(
-            riceInput.dataset.price
-          );
-
-        items.push({
-          name:
-            "白飯",
-
-          quantity:
-            1,
-
-          price:
-            ricePrice,
-
-          subtotal:
-            ricePrice
-        });
-
-        total += ricePrice;
-      }
-
-
-      /* 餡餅 */
-
-      document
-        .querySelectorAll(".quantity-item")
-        .forEach(function (row) {
-          const quantityInput =
-            row.querySelector(".quantity");
-
-          let quantity =
-            Number.parseInt(
-              quantityInput.value,
-              10
-            );
-
-          if (!Number.isFinite(quantity)) {
-            quantity = 0;
-          }
-
-          quantity =
-            Math.max(
-              0,
-              Math.min(99, quantity)
-            );
-
-          quantityInput.value =
-            quantity;
-
-          if (quantity > 0) {
-            const itemName =
-              row.dataset.name;
-
-            const itemPrice =
-              Number(
-                row.dataset.price
-              );
-
-            const subtotal =
-              itemPrice * quantity;
-
-            items.push({
-              name:
-                itemName,
-
-              quantity:
-                quantity,
-
-              price:
-                itemPrice,
-
-              subtotal:
-                subtotal
-            });
-
-            total += subtotal;
-          }
-        });
-
+      const mealsTotal =
+        meals.reduce(function (sum, meal) {
+          return sum + meal.subtotal;
+        }, 0);
 
       return {
         customerName:
@@ -1830,50 +1836,33 @@
             pickupTimeOriginal
           ),
 
-        mainDish:
-          selectedMainDish
-            ? selectedMainDish.value
-            : "",
-
-        spice:
-          selectedSpice
-            ? selectedSpice.value
-            : "",
-
-        toppings:
-          selectedToppings,
-
         customerNote:
           customerNote,
 
-        items:
-          items,
+        meals:
+          meals,
+
+        pies:
+          pieData.items,
 
         total:
-          total
+          mealsTotal + pieData.total
       };
     }
 
-
-    /* ==============================
-       檢查訂單是否完整
-    ============================== */
 
     function isOrderComplete(data) {
       return Boolean(
         data.customerName &&
         data.customerPhone &&
         data.pickupTimeOriginal &&
-        data.mainDish &&
-        data.spice &&
-        data.items.length > 0
+        data.meals.length > 0 &&
+        data.meals.every(function (meal) {
+          return meal.complete;
+        })
       );
     }
 
-
-    /* ==============================
-       更新訂單明細
-    ============================== */
 
     function renderSummary() {
       const data =
@@ -1882,13 +1871,19 @@
       totalAmount.textContent =
         data.total;
 
-
       const hasAnyInformation =
         data.customerName ||
         data.customerPhone ||
         data.pickupTimeOriginal ||
-        data.items.length > 0;
-
+        data.meals.some(function (meal) {
+          return (
+            meal.dish ||
+            meal.spice ||
+            meal.toppings.length > 0 ||
+            meal.rice
+          );
+        }) ||
+        data.pies.length > 0;
 
       if (!hasAnyInformation) {
         summaryContent.innerHTML = `
@@ -1904,149 +1899,149 @@
         return data;
       }
 
+      const mealsHTML =
+        data.meals
+          .map(function (meal) {
+            const toppingsText =
+              meal.toppings.length > 0
+                ? meal.toppings.join("、")
+                : "無";
 
-      let itemsHTML = "";
+            return `
+              <div class="summary-meal">
 
+                <div class="summary-meal-title">
 
-      if (data.items.length > 0) {
-        itemsHTML =
-          data.items
-            .map(function (item) {
-              return `
-                <div class="order-item">
+                  <span>
+                    第${meal.number}份主餐
+                  </span>
 
-                  <div>
-
-                    <strong>
-                      ${escapeHTML(item.name)}
-                      ×
-                      ${item.quantity}
-                    </strong>
-
-                    <small>
-                      單價 ${item.price}元
-                    </small>
-
-                  </div>
-
-                  <strong>
-                    ${item.subtotal}元
-                  </strong>
+                  <span>
+                    ${meal.subtotal}元
+                  </span>
 
                 </div>
-              `;
-            })
-            .join("");
-      } else {
-        itemsHTML = `
-          <p class="summary-empty">
-            尚未選擇餐點。
-          </p>
-        `;
-      }
 
+                <p>
+                  <strong>餐點：</strong>
+                  ${escapeHTML(
+                    meal.dish || "未選擇"
+                  )}
+                </p>
+
+                <p>
+                  <strong>辣度：</strong>
+                  ${escapeHTML(
+                    meal.spice || "未選擇"
+                  )}
+                </p>
+
+                <p>
+                  <strong>配料：</strong>
+                  ${escapeHTML(toppingsText)}
+                </p>
+
+                <p>
+                  <strong>白飯：</strong>
+                  ${meal.rice ? "有（+10元）" : "無"}
+                </p>
+
+              </div>
+            `;
+          })
+          .join("");
+
+      const piesHTML =
+        data.pies.length > 0
+          ? `
+            <div class="summary-pie-list">
+
+              <strong>餡餅加點</strong>
+
+              ${data.pies
+                .map(function (pie) {
+                  return `
+                    <div class="summary-pie-item">
+
+                      <span>
+                        ${escapeHTML(pie.name)}
+                        ×
+                        ${pie.quantity}
+                      </span>
+
+                      <strong>
+                        ${pie.subtotal}元
+                      </strong>
+
+                    </div>
+                  `;
+                })
+                .join("")}
+
+            </div>
+          `
+          : "";
 
       summaryContent.innerHTML = `
         <div class="customer-summary">
 
           <div>
-
             <small>姓名</small>
-
             <strong>
               ${escapeHTML(
-                data.customerName ||
-                "未填寫"
+                data.customerName || "未填寫"
               )}
             </strong>
-
           </div>
 
           <div>
-
             <small>電話</small>
-
             <strong>
               ${escapeHTML(
-                data.customerPhone ||
-                "未填寫"
+                data.customerPhone || "未填寫"
               )}
             </strong>
-
           </div>
 
           <div>
-
             <small>取餐時間</small>
-
             <strong>
-              ${escapeHTML(
-                data.pickupTime
-              )}
+              ${escapeHTML(data.pickupTime)}
             </strong>
-
           </div>
 
         </div>
 
-        <div class="order-items">
-          ${itemsHTML}
+        <div class="summary-meal-list">
+          ${mealsHTML}
         </div>
+
+        ${piesHTML}
 
         <div class="summary-extra">
 
           <p>
-            <strong>辣度：</strong>
-
-            ${escapeHTML(
-              data.spice ||
-              "未選擇"
-            )}
-          </p>
-
-          <p>
-            <strong>配料：</strong>
-
-            ${
-              data.toppings.length > 0
-                ? escapeHTML(
-                    data.toppings.join("、")
-                  )
-                : "無"
-            }
-          </p>
-
-          <p>
             <strong>備註：</strong>
-
             ${escapeHTML(
-              data.customerNote ||
-              "無"
+              data.customerNote || "無"
             )}
           </p>
 
         </div>
       `;
 
-
       summaryStatus.textContent =
         isOrderComplete(data)
           ? "資料完成"
           : "尚有資料未填";
 
-
       return data;
     }
 
 
-    /* ==============================
-       驗證必填資料
-    ============================== */
-
     function validateOrder() {
       const data =
         getOrderData();
-
 
       document
         .querySelectorAll(".error-field")
@@ -2056,9 +2051,7 @@
           );
         });
 
-
       const missing = [];
-
 
       const nameInput =
         document.getElementById(
@@ -2075,56 +2068,60 @@
           "pickupTime"
         );
 
-
       if (!data.customerName) {
         missing.push("姓名");
-
         nameInput.classList.add(
           "error-field"
         );
       }
 
-
       if (!data.customerPhone) {
         missing.push("電話");
-
         phoneInput.classList.add(
           "error-field"
         );
       }
 
-
       if (!data.pickupTimeOriginal) {
         missing.push("取餐時間");
-
         timeInput.classList.add(
           "error-field"
         );
       }
 
+      data.meals.forEach(function (meal) {
+        if (!meal.dish) {
+          missing.push(
+            "第" +
+            meal.number +
+            "份主餐餐點"
+          );
+        }
 
-      if (!data.mainDish) {
-        missing.push("主餐");
-      }
-
-
-      if (!data.spice) {
-        missing.push("辣度");
-      }
-
+        if (!meal.spice) {
+          missing.push(
+            "第" +
+            meal.number +
+            "份主餐辣度"
+          );
+        }
+      });
 
       if (missing.length > 0) {
         showToast(
           "請補填：" +
-          missing.join("、")
+          missing.slice(0, 3).join("、") +
+          (
+            missing.length > 3
+              ? "等資料"
+              : ""
+          )
         );
-
 
         const firstError =
           document.querySelector(
             ".error-field"
           );
-
 
         if (firstError) {
           firstError.scrollIntoView({
@@ -2137,52 +2134,96 @@
 
           firstError.focus();
         } else {
-          document
-            .getElementById(
-              "mainDishArea"
-            )
-            .scrollIntoView({
+          const firstIncompleteIndex =
+            data.meals.findIndex(
+              function (meal) {
+                return !meal.complete;
+              }
+            );
+
+          const mealCards =
+            mealList.querySelectorAll(
+              ".meal-card"
+            );
+
+          if (
+            firstIncompleteIndex >= 0 &&
+            mealCards[firstIncompleteIndex]
+          ) {
+            mealCards[
+              firstIncompleteIndex
+            ].scrollIntoView({
               behavior:
                 "smooth",
 
               block:
                 "center"
             });
+          }
         }
-
 
         return false;
       }
-
 
       return true;
     }
 
 
-    /* ==============================
-       建立文字版明細
-    ============================== */
-
     function buildTextSummary() {
       const data =
         renderSummary();
 
+      const mealLines =
+        data.meals
+          .map(function (meal) {
+            return [
+              "【第" +
+                meal.number +
+                "份主餐】",
 
-      const itemLines =
-        data.items
-          .map(function (item) {
-            return (
-              "・" +
-              item.name +
-              " × " +
-              item.quantity +
-              "＝" +
-              item.subtotal +
-              "元"
-            );
+              "餐點：" +
+                meal.dish,
+
+              "辣度：" +
+                meal.spice,
+
+              "配料：" +
+                (
+                  meal.toppings.length > 0
+                    ? meal.toppings.join("、")
+                    : "無"
+                ),
+
+              "白飯：" +
+                (
+                  meal.rice
+                    ? "有（+10元）"
+                    : "無"
+                ),
+
+              "小計：" +
+                meal.subtotal +
+                "元"
+            ].join("\n");
           })
-          .join("\n");
+          .join("\n\n");
 
+      const pieLines =
+        data.pies.length > 0
+          ? data.pies
+              .map(function (pie) {
+                return (
+                  "・" +
+                  pie.name +
+                  " × " +
+                  pie.quantity +
+                  "＝" +
+                  pie.subtotal +
+                  "元"
+                );
+              })
+              .join("\n")
+          : "無";
 
       return [
         "【張記私房菜｜訂單明細】",
@@ -2198,21 +2239,15 @@
 
         "",
 
-        "餐點：",
-
-        itemLines,
+        mealLines,
 
         "",
 
-        "辣度：" +
-          data.spice,
+        "【餡餅加點】",
 
-        "配料：" +
-          (
-            data.toppings.length > 0
-              ? data.toppings.join("、")
-              : "無"
-          ),
+        pieLines,
+
+        "",
 
         "備註：" +
           (
@@ -2233,9 +2268,37 @@
     }
 
 
-    /* ==============================
-       餡餅數量加減
-    ============================== */
+    addMealButton.addEventListener(
+      "click",
+      function () {
+        const mealCount =
+          mealList.querySelectorAll(
+            ".meal-card"
+          ).length;
+
+        if (mealCount >= MAX_MEALS) {
+          showToast(
+            "最多只能新增10份主餐"
+          );
+
+          return;
+        }
+
+        createMealCard();
+
+        const newCard =
+          mealList.lastElementChild;
+
+        newCard.scrollIntoView({
+          behavior:
+            "smooth",
+
+          block:
+            "center"
+        });
+      }
+    );
+
 
     document
       .querySelectorAll(".quantity-item")
@@ -2248,7 +2311,6 @@
 
         const plusButton =
           row.querySelector(".plus");
-
 
         minusButton.addEventListener(
           "click",
@@ -2271,7 +2333,6 @@
           }
         );
 
-
         plusButton.addEventListener(
           "click",
           function () {
@@ -2292,7 +2353,6 @@
             renderSummary();
           }
         );
-
 
         quantityInput.addEventListener(
           "input",
@@ -2325,10 +2385,6 @@
       });
 
 
-    /* ==============================
-       表單變更時自動更新
-    ============================== */
-
     orderForm.addEventListener(
       "input",
       renderSummary
@@ -2347,10 +2403,6 @@
     );
 
 
-    /* ==============================
-       複製文字明細
-    ============================== */
-
     copyButton.addEventListener(
       "click",
       async function () {
@@ -2358,10 +2410,8 @@
           return;
         }
 
-
         const summaryText =
           buildTextSummary();
-
 
         try {
           await navigator.clipboard.writeText(
@@ -2400,10 +2450,6 @@
     );
 
 
-    /* ==============================
-       儲存訂單圖片
-    ============================== */
-
     saveButton.addEventListener(
       "click",
       async function () {
@@ -2411,9 +2457,7 @@
           return;
         }
 
-
         renderSummary();
-
 
         if (
           typeof html2canvas !==
@@ -2426,16 +2470,12 @@
           return;
         }
 
-
         const originalText =
           saveButton.textContent;
 
-        saveButton.disabled =
-          true;
-
+        saveButton.disabled = true;
         saveButton.textContent =
           "圖片產生中…";
-
 
         try {
           const canvas =
@@ -2457,10 +2497,8 @@
               }
             );
 
-
           const data =
             getOrderData();
-
 
           const safeCustomerName =
             (
@@ -2471,12 +2509,10 @@
               ""
             );
 
-
           const fileName =
             "張記私房菜_訂單_" +
             safeCustomerName +
             ".png";
-
 
           canvas.toBlob(
             async function (blob) {
@@ -2488,7 +2524,6 @@
                 return;
               }
 
-
               const imageFile =
                 new File(
                   [blob],
@@ -2498,12 +2533,6 @@
                       "image/png"
                   }
                 );
-
-
-              /*
-                手機支援系統分享功能時，
-                會顯示手機的儲存或分享選單。
-              */
 
               if (
                 navigator.canShare &&
@@ -2554,19 +2583,13 @@
             "圖片儲存失敗，請再試一次"
           );
         } finally {
-          saveButton.disabled =
-            false;
-
+          saveButton.disabled = false;
           saveButton.textContent =
             originalText;
         }
       }
     );
 
-
-    /* ==============================
-       下載圖片
-    ============================== */
 
     function downloadImage(
       blob,
@@ -2589,9 +2612,7 @@
       );
 
       downloadLink.click();
-
       downloadLink.remove();
-
 
       setTimeout(
         function () {
@@ -2602,16 +2623,14 @@
         1000
       );
 
-
       showToast(
-        "明細圖片已儲存，請回到官方LINE聊天室上傳圖片"
+        "明細圖片已儲存，請回到官方LINE聊天室上傳"
       );
     }
 
 
-    /* ==============================
-       網頁載入時建立空白明細
-    ============================== */
+    /* 預設先建立第1份主餐 */
+    createMealCard();
 
     renderSummary();
   </script>
